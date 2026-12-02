@@ -119,11 +119,11 @@ await runBars({
   onBatch(state: BarsState, batch: Batch) {
     applyFills(state, batch);
     if (state.warmingUp) return [];
-    seen += 1;
 
-    const bar = state.latest.get(SYMBOL);
-    if (bar === undefined) return [];
-    const close = BigInt(bar.c);
+    const freshBar = batch.bars.find((b) => b.symbol === SYMBOL);
+    if (freshBar === undefined) return [];
+    seen += 1;
+    const close = BigInt(freshBar.c);
     closes.push(close);
 
     const cash = state.cash;
